@@ -2,7 +2,8 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthUserController;
+use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\Auth\AuthUserController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -25,4 +26,12 @@ Route::prefix('auth')
         Route::post('logout', 'logout');
         Route::post('logout-all', 'logoutAll');
     });
+});
+
+})->middleware('auth:sanctum');
+
+// User Profile data
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'show']);
+    Route::post('/profile', [ProfileController::class, 'update']);
 });
